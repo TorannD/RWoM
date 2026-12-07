@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Golem runes. Code: RimWorldOfMagic/Golems/Extended/GolemRunes.cs and GolemEnergyRunes.cs.
+    Carved as bills on the golem's workstation while the golem rests (like RoM's own upgrades).
+    Carving needs a golemancer who knows Rune Carving; cost, success chance and mana match RoM.
+    Strength = carver's Rune Carving power level (0-3), like RoM's runes. One rune per part.
+  -->
+
+  <HediffDef>
+    <defName>DC_RuneHardeningHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>rune of hardening</label>
+    <description>A rune that hardens the golem's surface by streaming the world's energy into the material it is carved on.
+
++5% / 6% / 7% / 8% Sharp and Blunt armor by carving level. Torso, arms or legs.
+
+Runes are lost if the part they are carved on is destroyed. One rune per part; a Scour bill or operation erases it.</description>
+    <defaultLabelColor>(0.75,0.75,0.8)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <makesSickThought>false</makesSickThought>
+    <tendable>false</tendable>
+    <makesAlert>false</makesAlert>
+    <isBad>false</isBad>
+    <initialSeverity>0.5</initialSeverity>
+    <minSeverity>0.001</minSeverity>
+    <maxSeverity>4</maxSeverity>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.001</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        <statOffsets><ArmorRating_Sharp>0.05</ArmorRating_Sharp><ArmorRating_Blunt>0.05</ArmorRating_Blunt></statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        <statOffsets><ArmorRating_Sharp>0.06</ArmorRating_Sharp><ArmorRating_Blunt>0.06</ArmorRating_Blunt></statOffsets>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        <statOffsets><ArmorRating_Sharp>0.07</ArmorRating_Sharp><ArmorRating_Blunt>0.07</ArmorRating_Blunt></statOffsets>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        <statOffsets><ArmorRating_Sharp>0.08</ArmorRating_Sharp><ArmorRating_Blunt>0.08</ArmorRating_Blunt></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>DC_RuneFlowHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>rune of flow</label>
+    <description>A rune that makes the golem move faster by streaming the world's energy into its inner grid.
+
++0.25 / 0.30 / 0.35 / 0.40 move speed by carving level. Legs only.
+
+Runes are lost if the part they are carved on is destroyed. One rune per part; a Scour bill or operation erases it.</description>
+    <defaultLabelColor>(0.4,0.8,1)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <makesSickThought>false</makesSickThought>
+    <tendable>false</tendable>
+    <makesAlert>false</makesAlert>
+    <isBad>false</isBad>
+    <initialSeverity>0.5</initialSeverity>
+    <minSeverity>0.001</minSeverity>
+    <maxSeverity>4</maxSeverity>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.001</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        <statOffsets><MoveSpeed>0.25</MoveSpeed></statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        <statOffsets><MoveSpeed>0.3</MoveSpeed></statOffsets>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        <statOffsets><MoveSpeed>0.35</MoveSpeed></statOffsets>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        <statOffsets><MoveSpeed>0.4</MoveSpeed></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>DC_RuneWardingHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>rune of warding</label>
+    <description>A rune that siphons the world's energy and wraps it around the golem as a thin shield.
+
++8% / 10% / 12% / 14% Heat armor and Harmony armor (RoM holy, shadow and death magic) by carving level. Torso or arms.
+
+Runes are lost if the part they are carved on is destroyed. One rune per part; a Scour bill or operation erases it.</description>
+    <defaultLabelColor>(0.7,0.5,1)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <makesSickThought>false</makesSickThought>
+    <tendable>false</tendable>
+    <makesAlert>false</makesAlert>
+    <isBad>false</isBad>
+    <initialSeverity>0.5</initialSeverity>
+    <minSeverity>0.001</minSeverity>
+    <maxSeverity>4</maxSeverity>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.001</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        <statOffsets><ArmorRating_Heat>0.08</ArmorRating_Heat><ArmorRating_Alignment>0.08</ArmorRating_Alignment></statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        <statOffsets><ArmorRating_Heat>0.1</ArmorRating_Heat><ArmorRating_Alignment>0.1</ArmorRating_Alignment></statOffsets>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        <statOffsets><ArmorRating_Heat>0.12</ArmorRating_Heat><ArmorRating_Alignment>0.12</ArmorRating_Alignment></statOffsets>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        <statOffsets><ArmorRating_Heat>0.14</ArmorRating_Heat><ArmorRating_Alignment>0.14</ArmorRating_Alignment></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>DC_RuneVesselHD</defName>
+    <hediffClass>TorannMagic.Golems.Extended.Hediff_RuneVessel</hediffClass>
+    <label>rune of the vessel</label>
+    <description>A rune that can accumulate energy and store it.
+
+RoM golems only. Raises the golem's maximum energy by 10% / 12% / 14% / 16% of its workstation's capacity (by carving level). While the golem rests and its workstation is full, the rune keeps charging; the stored energy is added when the golem wakes. Torso or arms.
+
+Runes are lost if the part they are carved on is destroyed. One rune per part; a Scour bill or operation erases it.</description>
+    <defaultLabelColor>(1,0.85,0.3)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <makesSickThought>false</makesSickThought>
+    <tendable>false</tendable>
+    <makesAlert>false</makesAlert>
+    <isBad>false</isBad>
+    <initialSeverity>0.5</initialSeverity>
+    <minSeverity>0.001</minSeverity>
+    <maxSeverity>4</maxSeverity>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.001</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>DC_RuneDrawingHD</defName>
+    <hediffClass>HediffWithComps</hediffClass><comps><li><compClass>TorannMagic.Golems.Extended.HediffComp_RuneDrawing</compClass></li></comps>
+    <label>rune of drawing</label>
+    <description>A rune that converts the energy of the world into golem energy. The conversion is crude, and the strain slows the golem.
+
+RoM golems only. While awake, gives back 30% / 35% / 40% / 45% of all energy the golem spends (by carving level). Penalty: -20% move speed, -15% work speed. Torso only.
+
+Runes are lost if the part they are carved on is destroyed. One rune per part; a Scour bill or operation erases it.</description>
+    <defaultLabelColor>(0.4,1,0.6)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <makesSickThought>false</makesSickThought>
+    <tendable>false</tendable>
+    <makesAlert>false</makesAlert>
+    <isBad>false</isBad>
+    <initialSeverity>0.5</initialSeverity>
+    <minSeverity>0.001</minSeverity>
+    <maxSeverity>4</maxSeverity>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.001</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        <statFactors><MoveSpeed>0.8</MoveSpeed><WorkSpeedGlobal>0.85</WorkSpeedGlobal></statFactors>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        <statFactors><MoveSpeed>0.8</MoveSpeed><WorkSpeedGlobal>0.85</WorkSpeedGlobal></statFactors>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        <statFactors><MoveSpeed>0.8</MoveSpeed><WorkSpeedGlobal>0.85</WorkSpeedGlobal></statFactors>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3</minSeverity>
+        <becomeVisible>true</becomeVisible>
+        <statFactors><MoveSpeed>0.8</MoveSpeed><WorkSpeedGlobal>0.85</WorkSpeedGlobal></statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <RecipeDef Abstract="True" Name="DC_GolemRuneBase">
+    <effectWorking>TM_RuneCarving</effectWorking>
+    <soundWorking>Recipe_Surgery</soundWorking>
+    <workSpeedStat>WorkSpeedGlobal</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <workSkillLearnFactor>15</workSkillLearnFactor>
+    <workAmount>5000</workAmount>
+    <surgerySuccessChanceFactor>0.7</surgerySuccessChanceFactor>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>1</count></li>
+      <li><filter><thingDefs><li>ManaPotion</li></thingDefs></filter><count>2</count></li>
+      <li><filter><thingDefs><li>RawMagicyte</li></thingDefs></filter><count>225</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <thingDefs><li>ManaPotion</li><li>RawMagicyte</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef Abstract="True" Name="DC_GolemRuneStationBase" ParentName="DC_GolemRuneBase">
+    <workerClass>TorannMagic.Golems.Extended.Recipe_GolemRuneStation</workerClass>
+    <recipeUsers><li>TM_StoneGolem_Workstation</li><li>TM_MechaGolem_Workstation</li><li>TM_FleshGolem_Workstation</li><li>TM_HollowGolem_Workstation</li><li>TM_MaharalGolem_Workstation</li><li>TM_StrawGolem_Workstation</li><li>TM_WoodGolem_Workstation</li><li>TM_SilkGolem_Workstation</li></recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef Abstract="True" Name="DC_GolemRuneScourStationBase">
+    <workerClass>TorannMagic.Golems.Extended.Recipe_GolemRuneStation</workerClass>
+    <workSpeedStat>WorkSpeedGlobal</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <workAmount>1500</workAmount>
+    <recipeUsers><li>TM_StoneGolem_Workstation</li><li>TM_MechaGolem_Workstation</li><li>TM_FleshGolem_Workstation</li><li>TM_HollowGolem_Workstation</li><li>TM_MaharalGolem_Workstation</li><li>TM_StrawGolem_Workstation</li><li>TM_WoodGolem_Workstation</li><li>TM_SilkGolem_Workstation</li></recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_GolemRuneStationBase">
+    <defName>DC_GolemRune_Hardening_Torso</defName>
+    <label>carve rune of hardening (torso)</label>
+    <description>Carve a rune of hardening on the resting golem's torso (the first torso without a rune). Needs a golemancer who knows Rune Carving; the golem stays dormant until the bill is done. A rune that hardens the golem's surface by streaming the world's energy into the material it is carved on. +5% / 6% / 7% / 8% Sharp and Blunt armor by carving level. Torso, arms or legs. Runes are lost if the part they are carved on is destroyed. One rune per part; a Scour bill or operation erases it.</description>
+    <jobString>carving a golem rune.</jobString>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemRuneExtension">
+        <hediff>DC_RuneHardeningHD</hediff>
+        <slot>Torso</slot>
+        <needsGolemEnergy>false</needsGolemEnergy>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_GolemRuneStationBase">
+    <defName>DC_GolemRune_Hardening_Arm</defName>
+    <label>carve rune of hardening (arm)</label>
+    <description>Carve a rune of hardening on the resting golem's arm (the first arm without a rune). Needs a golemancer who knows Rune Carving; the golem stays dormant until the bill is done. A rune that hardens the golem's surface by streaming the world's energy into the material it is carved on. +5% / 6% / 7% / 8% Sharp and Blunt armor by carving level. Torso, arms or legs. Runes are lost if the part they are carved on is destroyed. One rune per part; a Scour bill or operation erases it.</description>
+    <jobString>carving a golem rune.</jobString>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemRuneExtension">
+        <hediff>DC_RuneHardeningHD</hediff>
+        <slot>Arm</slot>
+        <needsGolemEnergy>false</needsGolemEnergy>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_GolemRuneStationBase">
+    <defName>DC_GolemRune_Hardening_Leg</defName>
+    <label>carve rune of hardening (leg)</label>
+    <description>Carve a rune of hardening on the resting golem's leg (the first leg without a rune). Needs a golemancer who knows Rune Carving; the golem stays dormant until the bill is done. A rune that hardens the golem's surface by streaming the world's energy into the material it is carved on. +5% / 6% / 7% / 8% Sharp and Blunt armor by carving level. Torso, arms or legs. Runes are lost if the part they are carved on is destroyed. One rune per part; a Scour bill or operation erases it.</description>
+    <jobString>carving a golem rune.</jobString>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemRuneExtension">
+        <hediff>DC_RuneHardeningHD</hediff>
+        <slot>Leg</slot>
+        <needsGolemEnergy>false</needsGolemEnergy>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_GolemRuneStationBase">
+    <defName>DC_GolemRune_Flow_Leg</defName>
+    <label>carve rune of flow (leg)</label>
+    <description>Carve a rune of flow on the resting golem's leg (the first leg without a rune). Needs a golemancer who knows Rune Carving; the golem stays dormant until the bill is done. A rune that makes the golem move faster by streaming the world's energy into its inner grid. +0.25 / 0.30 / 0.35 / 0.40 move speed by carving level. Legs only. Runes are lost if the part they are carved on is destroyed. One rune per part; a Scour bill or operation erases it.</description>
+    <jobString>carving a golem rune.</jobString>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemRuneExtension">
+        <hediff>DC_RuneFlowHD</hediff>
+        <slot>Leg</slot>
+        <needsGolemEnergy>false</needsGolemEnergy>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_GolemRuneStationBase">
+    <defName>DC_GolemRune_Warding_Torso</defName>
+    <label>carve rune of warding (torso)</label>
+    <description>Carve a rune of warding on the resting golem's torso (the first torso without a rune). Needs a golemancer who knows Rune Carving; the golem stays dormant until the bill is done. A rune that siphons the world's energy and wraps it around the golem as a thin shield. +8% / 10% / 12% / 14% Heat armor and Harmony armor (RoM holy, shadow and death magic) by carving level. Torso or arms. Runes are lost if the part they are carved on is destroyed. One rune per part; a Scour bill or operation erases it.</description>
+    <jobString>carving a golem rune.</jobString>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemRuneExtension">
+        <hediff>DC_RuneWardingHD</hediff>
+        <slot>Torso</slot>
+        <needsGolemEnergy>false</needsGolemEnergy>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_GolemRuneStationBase">
+    <defName>DC_GolemRune_Warding_Arm</defName>
+    <label>carve rune of warding (arm)</label>
+    <description>Carve a rune of warding on the resting golem's arm (the first arm without a rune). Needs a golemancer who knows Rune Carving; the golem stays dormant until the bill is done. A rune that siphons the world's energy and wraps it around the golem as a thin shield. +8% / 10% / 12% / 14% Heat armor and Harmony armor (RoM holy, shadow and death magic) by carving level. Torso or arms. Runes are lost if the part they are carved on is destroyed. One rune per part; a Scour bill or operation erases it.</description>
+    <jobString>carving a golem rune.</jobString>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemRuneExtension">
+        <hediff>DC_RuneWardingHD</hediff>
+        <slot>Arm</slot>
+        <needsGolemEnergy>false</needsGolemEnergy>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_GolemRuneStationBase">
+    <defName>DC_GolemRune_Vessel_Torso</defName>
+    <label>carve rune of the vessel (torso)</label>
+    <description>Carve a rune of the vessel on the resting golem's torso (the first torso without a rune). Needs a golemancer who knows Rune Carving; the golem stays dormant until the bill is done. A rune that can accumulate energy and store it. RoM golems only. Raises the golem's maximum energy by 10% / 12% / 14% / 16% of its workstation's capacity (by carving level). While the golem rests and its workstation is full, the rune keeps charging; the stored energy is added when the golem wakes. Torso or arms. Runes are lost if the part they are carved on is destroyed. One rune per part; a Scour bill or operation erases it.</description>
+    <jobString>carving a golem rune.</jobString>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemRuneExtension">
+        <hediff>DC_RuneVesselHD</hediff>
+        <slot>Torso</slot>
+        <needsGolemEnergy>true</needsGolemEnergy>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_GolemRuneStationBase">
+    <defName>DC_GolemRune_Vessel_Arm</defName>
+    <label>carve rune of the vessel (arm)</label>
+    <description>Carve a rune of the vessel on the resting golem's arm (the first arm without a rune). Needs a golemancer who knows Rune Carving; the golem stays dormant until the bill is done. A rune that can accumulate energy and store it. RoM golems only. Raises the golem's maximum energy by 10% / 12% / 14% / 16% of its workstation's capacity (by carving level). While the golem rests and its workstation is full, the rune keeps charging; the stored energy is added when the golem wakes. Torso or arms. Runes are lost if the part they are carved on is destroyed. One rune per part; a Scour bill or operation erases it.</description>
+    <jobString>carving a golem rune.</jobString>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemRuneExtension">
+        <hediff>DC_RuneVesselHD</hediff>
+        <slot>Arm</slot>
+        <needsGolemEnergy>true</needsGolemEnergy>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_GolemRuneStationBase">
+    <defName>DC_GolemRune_Drawing_Torso</defName>
+    <label>carve rune of drawing (torso)</label>
+    <description>Carve a rune of drawing on the resting golem's torso (the first torso without a rune). Needs a golemancer who knows Rune Carving; the golem stays dormant until the bill is done. A rune that converts the energy of the world into golem energy. The conversion is crude, and the strain slows the golem. RoM golems only. While awake, gives back 30% / 35% / 40% / 45% of all energy the golem spends (by carving level). Penalty: -20% move speed, -15% work speed. Torso only. Runes are lost if the part they are carved on is destroyed. One rune per part; a Scour bill or operation erases it.</description>
+    <jobString>carving a golem rune.</jobString>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemRuneExtension">
+        <hediff>DC_RuneDrawingHD</hediff>
+        <slot>Torso</slot>
+        <needsGolemEnergy>true</needsGolemEnergy>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_GolemRuneStationBase">
+    <defName>DC_GolemRune_Runic_Arm</defName>
+    <label>carve runic carving (arm)</label>
+    <description>Carve a runic carving on the resting golem's arm (the first arm without a rune). Needs a golemancer who knows Rune Carving; the golem stays dormant until the bill is done. RoM's own rune carving: the part works 20-25% better (by carving level). Runes are lost if the part they are carved on is destroyed. One rune per part; a Scour bill or operation erases it.</description>
+    <jobString>carving a golem rune.</jobString>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemRuneExtension">
+        <hediff>TM_RuneCarvedPartHD</hediff>
+        <slot>Arm</slot>
+        <needsGolemEnergy>false</needsGolemEnergy>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_GolemRuneStationBase">
+    <defName>DC_GolemRune_Runic_Leg</defName>
+    <label>carve runic carving (leg)</label>
+    <description>Carve a runic carving on the resting golem's leg (the first leg without a rune). Needs a golemancer who knows Rune Carving; the golem stays dormant until the bill is done. RoM's own rune carving: the part works 20-25% better (by carving level). Runes are lost if the part they are carved on is destroyed. One rune per part; a Scour bill or operation erases it.</description>
+    <jobString>carving a golem rune.</jobString>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemRuneExtension">
+        <hediff>TM_RuneCarvedPartHD</hediff>
+        <slot>Leg</slot>
+        <needsGolemEnergy>false</needsGolemEnergy>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_GolemRuneScourStationBase">
+    <defName>DC_GolemRuneScour_Torso0</defName>
+    <label>scour rune (torso)</label>
+    <description>Grind away the rune on the resting golem's torso so a new one can be carved. Any crafter can do it; nothing is refunded. (On golems with a single leg, "left leg" is that leg.)</description>
+    <jobString>scouring a golem rune.</jobString>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemRuneExtension">
+        <scour>true</scour>
+        <slot>Torso</slot>
+        <slotIndex>0</slotIndex>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_GolemRuneScourStationBase">
+    <defName>DC_GolemRuneScour_Arm0</defName>
+    <label>scour rune (left arm)</label>
+    <description>Grind away the rune on the resting golem's left arm so a new one can be carved. Any crafter can do it; nothing is refunded. (On golems with a single leg, "left leg" is that leg.)</description>
+    <jobString>scouring a golem rune.</jobString>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemRuneExtension">
+        <scour>true</scour>
+        <slot>Arm</slot>
+        <slotIndex>0</slotIndex>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_GolemRuneScourStationBase">
+    <defName>DC_GolemRuneScour_Arm1</defName>
+    <label>scour rune (right arm)</label>
+    <description>Grind away the rune on the resting golem's right arm so a new one can be carved. Any crafter can do it; nothing is refunded. (On golems with a single leg, "left leg" is that leg.)</description>
+    <jobString>scouring a golem rune.</jobString>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemRuneExtension">
+        <scour>true</scour>
+        <slot>Arm</slot>
+        <slotIndex>1</slotIndex>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_GolemRuneScourStationBase">
+    <defName>DC_GolemRuneScour_Leg0</defName>
+    <label>scour rune (left leg)</label>
+    <description>Grind away the rune on the resting golem's left leg so a new one can be carved. Any crafter can do it; nothing is refunded. (On golems with a single leg, "left leg" is that leg.)</description>
+    <jobString>scouring a golem rune.</jobString>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemRuneExtension">
+        <scour>true</scour>
+        <slot>Leg</slot>
+        <slotIndex>0</slotIndex>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_GolemRuneScourStationBase">
+    <defName>DC_GolemRuneScour_Leg1</defName>
+    <label>scour rune (right leg)</label>
+    <description>Grind away the rune on the resting golem's right leg so a new one can be carved. Any crafter can do it; nothing is refunded. (On golems with a single leg, "left leg" is that leg.)</description>
+    <jobString>scouring a golem rune.</jobString>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemRuneExtension">
+        <scour>true</scour>
+        <slot>Leg</slot>
+        <slotIndex>1</slotIndex>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+</Defs>

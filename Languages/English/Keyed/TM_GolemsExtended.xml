@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Extended golem features (RimWorldOfMagic/Golems/Extended, ModCompat). See GOLEM_CHANGES.md. -->
+
+  <DC_ConcentratorActive>Golem recharge on this map: +{0}%</DC_ConcentratorActive>
+  <DC_ConcentratorInactive>Inactive: only {0} concentrators work on one map.</DC_ConcentratorInactive>
+  <DC_CrabPylonInspect>Pylon: charging golems within {0} cells (gave {1} energy last pulse)</DC_CrabPylonInspect>
+  <DC_DrawingTip>Gives back {0}% of the energy the golem spends while awake.</DC_DrawingTip>
+  <DC_EnergyCoreInstalled>Energy core installed: regeneration x{0}, capacity x{1}</DC_EnergyCoreInstalled>
+  <DC_EnergyCoreInstalledMsg>Energy core installed in {0}.</DC_EnergyCoreInstalledMsg>
+  <DC_GolemCaravanWaitingDormant>The forming caravan is waiting for {0}, which is dormant in its workstation (low energy). Wake it or remove it from the caravan.</DC_GolemCaravanWaitingDormant>
+  <DC_GolemCaravanWoke>{0} sleeping golem(s) woke up to join the caravan. Those you don't take go back to sleep.</DC_GolemCaravanWoke>
+  <DC_GolemEnergy>Golem energy</DC_GolemEnergy>
+  <DC_GolemEnergyDesc>Current golem energy. The white line is its rest threshold ({0}): below it the golem goes back to its workstation to recharge.</DC_GolemEnergyDesc>
+  <DC_GolemRestAway>{0} is resting here. A sleeping golem is left behind when a caravan leaves: draft its golemancer to wake it before reforming the caravan.</DC_GolemRestAway>
+  <DC_GolemRestIdle>Rest when idle</DC_GolemRestIdle>
+  <DC_GolemRestIdleDesc>The golem sleeps in its workstation and recharges whenever nothing needs it, and never stays up to work.\n\nIt wakes when:\n- its golemancer is drafted (needs "follows master" and "only when drafted"),\n- its golemancer forms a caravan on this map (it then joins that caravan),\n- an enemy comes inside its threat range.\n\nIt goes back to sleep after 10 seconds with none of these. Turning this on also turns off "wake when charged".</DC_GolemRestIdleDesc>
+  <DC_GolemRuneCarved>A {0} was carved on {1}'s {2}.</DC_GolemRuneCarved>
+  <DC_GolemRuneFailed>{0} failed to carve a rune on {1}'s {2}: {3}</DC_GolemRuneFailed>
+  <DC_GolemRuneNeedsCarver>Needs a golemancer who knows Rune Carving</DC_GolemRuneNeedsCarver>
+  <DC_GolemRuneNoGolem>no golem is resting in the workstation</DC_GolemRuneNoGolem>
+  <DC_GolemRuneNoPart>{0} has no free part of that kind (or no rune there to scour)</DC_GolemRuneNoPart>
+  <DC_GolemRuneRefund>Golem rune bill skipped: {0}. Ingredients returned.</DC_GolemRuneRefund>
+  <DC_GolemRuneScoured>The rune on {0}'s {1} was scoured away.</DC_GolemRuneScoured>
+  <DC_GolemSkillsTab>Skills</DC_GolemSkillsTab>
+  <DC_InspectRunes>Runes: {0}</DC_InspectRunes>
+  <DC_InspectTattoos>Tattoos: {0}</DC_InspectTattoos>
+  <DC_SphereAttuned>The magic sphere is now attuned to {0}.</DC_SphereAttuned>
+  <DC_SphereElementInspect>Element: {0}</DC_SphereElementInspect>
+  <DC_SphereElement_Arcane>arcane</DC_SphereElement_Arcane>
+  <DC_SphereElement_Death>death</DC_SphereElement_Death>
+  <DC_SphereElement_Earth>earth</DC_SphereElement_Earth>
+  <DC_SphereElement_Fire>fire</DC_SphereElement_Fire>
+  <DC_SphereElement_Ice>ice</DC_SphereElement_Ice>
+  <DC_SphereElement_Lightning>lightning</DC_SphereElement_Lightning>
+  <DC_SphereHoldFire>Hold fire</DC_SphereHoldFire>
+  <DC_SphereHoldFireDesc>Stop the magic sphere from casting bolts on its own.</DC_SphereHoldFireDesc>
+  <DC_SphereHoldingFire>holding fire</DC_SphereHoldingFire>
+  <DC_VesselStored>{0} stored</DC_VesselStored>
+
+  <TM_GolemParryText>Parry!</TM_GolemParryText>
+  <TM_GolemCounterText>Counter!</TM_GolemCounterText>
+
+</LanguageData>

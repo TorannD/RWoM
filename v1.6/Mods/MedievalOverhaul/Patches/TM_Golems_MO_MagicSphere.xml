@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!--
+    Medieval Overhaul (DankPyon.Medieval.Overhaul) only; this folder is loaded through LoadFolders.xml when it is active.
+    The magic sphere golem is carved from a gem (20); the gem sets the sphere's starting element.
+    Without Medieval Overhaul the sphere is not stuffed and starts as Arcane.
+  -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="DC_MagicSphere_Workstation"][not(stuffCategories)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="DC_MagicSphere_Workstation"]</xpath>
+      <value>
+        <stuffCategories>
+          <li>DankPyon_Gems</li>
+        </stuffCategories>
+        <costStuffCount>20</costStuffCount>
+      </value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="DankPyon_Ruby"]</xpath>
+    <value><li Class="TorannMagic.Golems.Extended.SphereGemExtension"><element>Fire</element></li></value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="DankPyon_Sapphire"]</xpath>
+    <value><li Class="TorannMagic.Golems.Extended.SphereGemExtension"><element>Ice</element></li></value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="DankPyon_Amber"]</xpath>
+    <value><li Class="TorannMagic.Golems.Extended.SphereGemExtension"><element>Lightning</element></li></value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="DankPyon_Emerald"]</xpath>
+    <value><li Class="TorannMagic.Golems.Extended.SphereGemExtension"><element>Earth</element></li></value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="DankPyon_Onyx"]</xpath>
+    <value><li Class="TorannMagic.Golems.Extended.SphereGemExtension"><element>Death</element></li></value>
+  </Operation>
+
+</Patch>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!--
+    RoM golems in follow mode copy three Rules of Engagement stances of their golemancer:
+      Escort / Guard order -> guard the same pawn
+      Engage               -> attack the golemancer's target, else the enemy nearest the golemancer
+      Breach               -> hit the same building the golemancer is breaching
+      Engage, no enemy yet -> walk 2-4 cells ahead of the golemancer, toward where they are heading
+    Every other stance (Hold, Ambush, Cover, Medic, ...) falls through to RoM's normal behaviour.
+    Only applied when Rules of Engagement is loaded and RoM's golem AI has the expected step.
+  -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/WorkTypeDef[defName="ASA_Guarding"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThinkTreeDef[defName="TM_GolemMain"]//li[@Class="TorannMagic.Golems.ThinkNode_GolemShouldFollowMaster"]/subNodes/li[@Class="TorannMagic.Golems.JobGiver_GolemDefendMaster"]</xpath>
+      <match Class="PatchOperationInsert">
+        <xpath>Defs/ThinkTreeDef[defName="TM_GolemMain"]//li[@Class="TorannMagic.Golems.ThinkNode_GolemShouldFollowMaster"]/subNodes/li[@Class="TorannMagic.Golems.JobGiver_GolemDefendMaster"]</xpath>
+        <order>Prepend</order>
+        <value>
+          <li Class="TorannMagic.ModCompat.RulesOfEngagement.ThinkNode_GolemMasterStance">
+            <subNodes>
+              <li Class="TorannMagic.ModCompat.RulesOfEngagement.JobGiver_GolemEscortDefend" />
+              <li Class="TorannMagic.ModCompat.RulesOfEngagement.JobGiver_GolemEscortFollow" />
+              <li Class="TorannMagic.ModCompat.RulesOfEngagement.JobGiver_GolemEngageMasterTarget" />
+              <li Class="TorannMagic.ModCompat.RulesOfEngagement.JobGiver_GolemBreachWithMaster" />
+              <li Class="TorannMagic.ModCompat.RulesOfEngagement.JobGiver_GolemLeadMaster" />
+            </subNodes>
+          </li>
+        </value>
+      </match>
+    </match>
+  </Operation>
+
+</Patch>

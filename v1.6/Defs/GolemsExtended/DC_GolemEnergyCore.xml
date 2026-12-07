@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Energy core: dropped by wild (Medieval Overhaul) golems when they are killed. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>DC_GolemEnergyCore</defName>
+    <label>golem energy core</label>
+    <description>The still-pulsing heart of a wild golem. Installed into a dormant golem's workstation, it makes the golem's energy regenerate ten times faster and doubles its energy capacity.</description>
+    <graphicData>
+      <texPath>Items/Gemstones/magicyte_raw</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(255,150,50)</color>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <MarketValue>600</MarketValue>
+      <Mass>2</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+
+  <!-- Installed at any RoM golem workstation (golem must be dormant). Once per workstation.
+       The list below is a fallback; GolemEnergyCore.AddComps adds the bill to every workstation with a golem energy handler. -->
+  <RecipeDef>
+    <defName>DC_InstallGolemEnergyCore</defName>
+    <label>install energy core</label>
+    <description>Install a golem energy core into this golem's workstation. Energy regeneration becomes ten times faster and energy capacity doubles. Only one core can be installed.</description>
+    <jobString>Installing energy core.</jobString>
+    <workerClass>TorannMagic.Golems.Extended.RecipeWorker_InstallEnergyCore</workerClass>
+    <workAmount>2000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <uiIconThing>DC_GolemEnergyCore</uiIconThing>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>DC_GolemEnergyCore</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>DC_GolemEnergyCore</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <recipeUsers>
+      <li>TM_StrawGolem_Workstation</li>
+      <li>TM_WoodGolem_Workstation</li>
+      <li>TM_SilkGolem_Workstation</li>
+      <li>TM_StoneGolem_Workstation</li>
+      <li>TM_MaharalGolem_Workstation</li>
+      <li>TM_MechaGolem_Workstation</li>
+      <li>TM_FleshGolem_Workstation</li>
+      <li>TM_HollowGolem_Workstation</li>
+      <li>DC_GhostGolem_Workstation</li>
+      <li>DC_MagicSphere_Workstation</li>
+    </recipeUsers>
+  </RecipeDef>
+
+</Defs>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Let crafters work upgrade bills on the dormant ghost (RoM lists golem workstations explicitly). -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/WorkGiverDef[defName="DoBillsGolemBuilding"]/fixedBillGiverDefs</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/WorkGiverDef[defName="DoBillsGolemBuilding"]/fixedBillGiverDefs</xpath>
+      <value>
+        <li>DC_GhostGolem_Workstation</li>
+      </value>
+    </match>
+  </Operation>
+
+</Patch>

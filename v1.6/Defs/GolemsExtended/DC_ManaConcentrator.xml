@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Mana concentrator: speeds up recharge of every dormant RoM golem workstation on the map.
+       +50% each, only 2 count per map (C#: CompGolemRechargeBoost, applied in the ChargePerHour postfix). -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>DC_ManaConcentrator</defName>
+    <label>mana concentrator</label>
+    <description>A carved magicyte lattice that gathers stray mana from the surroundings and focuses it into nearby golem workstations. Every dormant golem on this map recharges 50% faster.
+
+Only two concentrators can resonate on one map; any more stay inactive.</description>
+    <graphicData>
+      <texPath>Other/arcanecapacitor</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <color>(0.8, 0.65, 1.0)</color>
+      <drawSize>(1.3,1.3)</drawSize>
+      <damageData>
+        <rect>(0.2,0.2,0.6,0.6)</rect>
+      </damageData>
+      <shadowData>
+        <volume>(0.4, 0.4, 0.4)</volume>
+        <offset>(0,0,-0.32)</offset>
+      </shadowData>
+    </graphicData>
+    <uiIconScale>0.8</uiIconScale>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <castEdgeShadows>true</castEdgeShadows>
+    <fillPercent>0.5</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <size>(1,1)</size>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>5000</WorkToBuild>
+      <Flammability>0.2</Flammability>
+      <Beauty>8</Beauty>
+      <Mass>25</Mass>
+    </statBases>
+    <stuffCategories>
+      <li>Stony</li>
+    </stuffCategories>
+    <costStuffCount>75</costStuffCount>
+    <costList>
+      <RawMagicyte>120</RawMagicyte>
+      <Silver>40</Silver>
+      <Gold>5</Gold>
+    </costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>Misc</designationCategory>
+    <researchPrerequisites>
+      <li>TM_GolemCraftRD</li>
+    </researchPrerequisites>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <comps>
+      <li Class="TorannMagic.Golems.Extended.CompProperties_GolemRechargeBoost">
+        <bonus>0.5</bonus>
+        <maxPerMap>2</maxPerMap>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

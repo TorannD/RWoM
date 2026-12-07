@@ -1,0 +1,674 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ghost: a jade-green magic orb golem (RoM golem framework).
+  Pure support: no attacks, no work. Heals the most injured friendly pawn within 8 cells (C#: CompGhostHeal).
+  Always stays close to its golemancer and flees when targeted, never more than 8 cells from the golemancer.
+  Ignores the golemancer's Rules of Engagement stance (own think tree).
+  Built at an art bench. Upgrades: energy (storage / efficiency / regeneration), healing power, speed.
+-->
+<Defs>
+
+  <!-- ================= Body ================= -->
+
+  <BodyPartDef>
+    <defName>DC_Ghost_Shell</defName>
+    <label>jade shell</label>
+    <hitPoints>45</hitPoints>
+    <permanentInjuryChanceFactor>0</permanentInjuryChanceFactor>
+    <skinCovered>false</skinCovered>
+    <solid>true</solid>
+    <canScarify>false</canScarify>
+    <bleedRate>0</bleedRate>
+  </BodyPartDef>
+
+  <BodyPartDef>
+    <defName>DC_Ghost_Levitator</defName>
+    <label>levitation field</label>
+    <hitPoints>30</hitPoints>
+    <permanentInjuryChanceFactor>0</permanentInjuryChanceFactor>
+    <skinCovered>false</skinCovered>
+    <canScarify>false</canScarify>
+    <bleedRate>0</bleedRate>
+    <tags>
+      <li>MovingLimbCore</li>
+    </tags>
+  </BodyPartDef>
+
+  <BodyDef>
+    <defName>DC_GhostOrb</defName>
+    <label>ghost orb</label>
+    <corePart>
+      <def>DC_Ghost_Shell</def>
+      <height>Middle</height>
+      <depth>Outside</depth>
+      <parts>
+        <li>
+          <def>TM_Wood_Core</def>
+          <coverage>0.12</coverage>
+          <depth>Inside</depth>
+          <parts>
+            <li>
+              <def>TM_Wood_Focus</def>   <!-- healing power -->
+              <coverage>.04</coverage>
+              <depth>Inside</depth>
+            </li>
+            <li>
+              <def>TM_Wood_Reserves</def> <!-- energy storage -->
+              <coverage>.04</coverage>
+              <depth>Inside</depth>
+            </li>
+          </parts>
+        </li>
+        <li>
+          <def>Wood_SlotA</def>  <!-- energy efficiency -->
+          <coverage>0.02</coverage>
+          <depth>Inside</depth>
+        </li>
+        <li>
+          <def>Wood_SlotB</def>  <!-- energy regeneration -->
+          <coverage>0.02</coverage>
+          <depth>Inside</depth>
+        </li>
+        <li>
+          <def>DC_Ghost_Levitator</def>
+          <coverage>0.20</coverage>
+          <height>Bottom</height>
+          <depth>Outside</depth>
+        </li>
+      </parts>
+    </corePart>
+  </BodyDef>
+
+  <!-- ================= Think trees ================= -->
+
+  <ThinkTreeDef>
+    <defName>DC_GhostMain</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="TorannMagic.Golems.JobGiver_GolemDespawning" />
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Downed</treeDef>
+        </li>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>TM_Golem_BurningResponse</treeDef>
+        </li>
+        <li Class="ThinkNode_QueuedJob" />
+
+        <!-- drafted: obey orders only -->
+        <li Class="ThinkNode_ConditionalDrafted">
+          <subNodes>
+            <li Class="ThinkNode_Tagger">
+              <tagToGive>DraftedOrder</tagToGive>
+              <subNodes>
+                <li Class="JobGiver_MoveToStandable" />
+                <li Class="JobGiver_Orders" />
+              </subNodes>
+            </li>
+          </subNodes>
+        </li>
+
+        <li Class="TorannMagic.Golems.ThinkNode_ConditionalShouldDespawn">
+          <subNodes>
+            <li Class="ThinkNode_Tagger">
+              <tagToGive>Misc</tagToGive>
+              <subNodes>
+                <li Class="TorannMagic.Golems.JobGiver_GolemForceGotoDespawn" />
+              </subNodes>
+            </li>
+          </subNodes>
+        </li>
+
+        <li Class="ThinkNode_Subtree">
+          <treeDef>LordDuty</treeDef>
+        </li>
+
+        <li Class="TorannMagic.Golems.ThinkNode_ConditionalPlayerGolem">
+          <subNodes>
+            <li Class="TorannMagic.Golems.JobGiver_GolemGetEnergy" />
+            <li Class="TorannMagic.Golems.Extended.JobGiver_GhostStayNear" />
+            <li Class="ThinkNode_Tagger">
+              <tagToGive>Idle</tagToGive>
+              <subNodes>
+                <li Class="JobGiver_WanderColony">
+                  <maxDanger>None</maxDanger>
+                  <ticksBetweenWandersRange>120~240</ticksBetweenWandersRange>
+                </li>
+              </subNodes>
+            </li>
+          </subNodes>
+        </li>
+
+        <li Class="ThinkNode_Tagger">
+          <tagToGive>Idle</tagToGive>
+          <subNodes>
+            <li Class="JobGiver_WanderAnywhere">
+              <maxDanger>Deadly</maxDanger>
+            </li>
+          </subNodes>
+        </li>
+        <li Class="JobGiver_IdleError" />
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <ThinkTreeDef>
+    <defName>DC_GhostConstant</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_ConditionalCanDoConstantThinkTreeJobNow">
+          <subNodes>
+            <!-- flee when targeted, staying within 8 cells of the golemancer -->
+            <li Class="TorannMagic.Golems.Extended.JobGiver_GhostEvade" />
+            <li Class="ThinkNode_Subtree">
+              <treeDef>JoinAutoJoinableCaravan</treeDef>
+            </li>
+            <li Class="ThinkNode_Subtree">
+              <treeDef>LordDutyConstant</treeDef>
+            </li>
+          </subNodes>
+        </li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <!-- ================= Race ================= -->
+
+  <ThingDef ParentName="TM_Golem_Base">
+    <defName>DC_GhostGolem</defName>
+    <label>ghost</label>
+    <description>A floating orb of jade light bound around a magicyte core. The ghost cannot fight or work. It drifts beside its golemancer and slowly knits the wounds of friendly creatures within 8 cells, spending its own energy. When something takes aim at it, it slips away, never straying more than 8 cells from its golemancer.</description>
+    <soundImpactDefault>BulletImpact_Ground</soundImpactDefault>
+    <statBases>
+      <MarketValue>650</MarketValue>
+      <MoveSpeed>4.2</MoveSpeed>
+      <Mass>40</Mass>
+      <ComfyTemperatureMin>-200</ComfyTemperatureMin>
+      <ComfyTemperatureMax>200</ComfyTemperatureMax>
+      <ArmorRating_Blunt>0.45</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.4</ArmorRating_Sharp>
+      <ArmorRating_Heat>0.12</ArmorRating_Heat>
+      <PsychicSensitivity>1</PsychicSensitivity>
+      <MeatAmount>0</MeatAmount>
+      <Flammability>0</Flammability>
+    </statBases>
+    <race>
+      <thinkTreeMain>DC_GhostMain</thinkTreeMain>
+      <thinkTreeConstant>DC_GhostConstant</thinkTreeConstant>
+      <makesFootprints>false</makesFootprints>
+      <body>DC_GhostOrb</body>
+      <baseBodySize>0.7</baseBodySize>
+      <baseHealthScale>0.8</baseHealthScale>
+      <foodType>None</foodType>
+      <bloodDef>Filth_RubbleRock</bloodDef>
+      <intelligence>ToolUser</intelligence>
+      <fleshType>TM_Golem_Flesh</fleshType>
+      <useMeatFrom>Human</useMeatFrom>
+      <trainability>None</trainability>
+      <lifeStageAges>
+        <li>
+          <def>DC_GhostLS</def>
+          <minAge>0</minAge>
+        </li>
+        <li>
+          <def>DC_GhostLS1</def>
+          <minAge>0</minAge>
+        </li>
+        <li>
+          <def>DC_GhostLS2</def>
+          <minAge>0</minAge>
+        </li>
+        <li>
+          <def>DC_GhostLS3</def>
+          <minAge>0</minAge>
+        </li>
+      </lifeStageAges>
+      <soundMeleeDodge>Pawn_MeleeDodge</soundMeleeDodge>
+    </race>
+    <comps>
+      <li Class="TorannMagic.Golems.CompProperties_Golem" />
+      <li Class="TorannMagic.Golems.Extended.CompProperties_GhostHeal">
+        <radius>8</radius>
+        <intervalTicks>180</intervalTicks>
+        <injuries>2</injuries>
+        <injuriesPerLevel>1</injuriesPerLevel>
+        <healAmount>4</healAmount>
+        <healAmountPerLevel>2</healAmountPerLevel>
+        <energyCost>6</energyCost>
+        <minEnergy>40</minEnergy>
+        <healUpgrade>DC_Ghost_HealPower</healUpgrade>
+      </li>
+    </comps>
+    <butcherProducts>
+      <Jade>15</Jade>
+    </butcherProducts>
+  </ThingDef>
+
+  <PawnKindDef ParentName="TM_GolemKind_Base">
+    <defName>DC_GhostGolemK</defName>
+    <race>DC_GhostGolem</race>
+    <label>ghost</label>
+    <combatPower>60</combatPower>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Golems/Ghost/Ghost</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>0.85</drawSize>
+          <shadowData>
+            <volume>(0.3, 0.2, 0.1)</volume>
+            <offset>(0,0,-0.35)</offset>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Golems/Ghost/Ghost</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>0.9</drawSize>
+          <shadowData>
+            <volume>(0.3, 0.2, 0.1)</volume>
+            <offset>(0,0,-0.35)</offset>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Golems/Ghost/Ghost</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>0.95</drawSize>
+          <shadowData>
+            <volume>(0.3, 0.2, 0.1)</volume>
+            <offset>(0,0,-0.35)</offset>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Golems/Ghost/Ghost</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1</drawSize>
+          <shadowData>
+            <volume>(0.3, 0.2, 0.1)</volume>
+            <offset>(0,0,-0.35)</offset>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- speed upgrade tiers -->
+  <LifeStageDef>
+    <defName>DC_GhostLS</defName>
+    <label>ghost</label>
+    <bodySizeFactor>1</bodySizeFactor>
+    <healthScaleFactor>1</healthScaleFactor>
+    <marketValueFactor>1</marketValueFactor>
+    <statFactors>
+      <MoveSpeed>1.0</MoveSpeed>
+    </statFactors>
+  </LifeStageDef>
+  <LifeStageDef>
+    <defName>DC_GhostLS1</defName>
+    <label>ghost</label>
+    <bodySizeFactor>1</bodySizeFactor>
+    <healthScaleFactor>1.1</healthScaleFactor>
+    <marketValueFactor>1.15</marketValueFactor>
+    <statFactors>
+      <MoveSpeed>1.15</MoveSpeed>
+    </statFactors>
+  </LifeStageDef>
+  <LifeStageDef>
+    <defName>DC_GhostLS2</defName>
+    <label>ghost</label>
+    <bodySizeFactor>1</bodySizeFactor>
+    <healthScaleFactor>1.2</healthScaleFactor>
+    <marketValueFactor>1.3</marketValueFactor>
+    <statFactors>
+      <MoveSpeed>1.3</MoveSpeed>
+    </statFactors>
+  </LifeStageDef>
+  <LifeStageDef>
+    <defName>DC_GhostLS3</defName>
+    <label>ghost</label>
+    <bodySizeFactor>1</bodySizeFactor>
+    <healthScaleFactor>1.3</healthScaleFactor>
+    <marketValueFactor>1.45</marketValueFactor>
+    <statFactors>
+      <MoveSpeed>1.45</MoveSpeed>
+    </statFactors>
+  </LifeStageDef>
+
+  <!-- ================= Workstation (dormant ghost), made at an art bench ================= -->
+
+  <ThingDef ParentName="TM_GolemBuildingBase">
+    <defName>DC_GhostGolem_Workstation</defName>
+    <label>dormant ghost</label>
+    <description>A jade orb resting on a stone plinth, a magicyte core glowing faintly inside. When activated it rises as a ghost: a floating healer that stays beside its golemancer. It cannot fight or work.
+
+While dormant, the ghost may be modified or upgraded. It recharges energy slowly on its own. This golem takes up to 3 seconds to activate.</description>
+    <castEdgeShadows>true</castEdgeShadows>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <graphicData>
+      <texPath>Golems/Ghost/Ghost_Workstation</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <uiIconPath>Golems/Ghost/Ghost_Icon</uiIconPath>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>true</rotatable>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Mass>40</Mass>
+      <Beauty>10</Beauty>
+      <WorkToMake>2500</WorkToMake>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <recipeMaker>
+      <unfinishedThingDef>DC_UnfinishedGhost</unfinishedThingDef>
+      <recipeUsers Inherit="false">
+        <li>TableSculpting</li>
+      </recipeUsers>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Artistic</workSkill>
+      <effectWorking>Sculpt</effectWorking>
+      <soundWorking>Recipe_Sculpt</soundWorking>
+      <skillRequirements>
+        <Artistic>4</Artistic>
+      </skillRequirements>
+    </recipeMaker>
+    <costList>
+      <Jade>60</Jade>
+      <Steel>20</Steel>
+      <RawMagicyte>150</RawMagicyte>
+    </costList>
+    <comps>
+      <li Class="TorannMagic.Golems.CompProperties_GolemEnergyHandler">
+        <storedEnergyMax>400</storedEnergyMax>
+        <storedEnergyMaxUpgradeIncrease>100</storedEnergyMaxUpgradeIncrease>
+        <storedEnergyMaxUpgrades>3</storedEnergyMaxUpgrades>
+        <conversionEfficiency>0.25</conversionEfficiency>
+        <conversionEfficiencyUpgradeIncrease>.05</conversionEfficiencyUpgradeIncrease>
+        <conversionEfficiencyMaxUpgrades>5</conversionEfficiencyMaxUpgrades>
+        <selfChargePerHour>25</selfChargePerHour>
+        <selfChargeUpgradeFactor>.15</selfChargeUpgradeFactor>
+        <shortCircuitInRain>false</shortCircuitInRain>
+        <transmitsPower>false</transmitsPower>
+        <energyColor>(0.2, 0.85, 0.5)</energyColor>
+        <energyBarOffsetX>0</energyBarOffsetX>
+        <energyBarOffsetY>.1</energyBarOffsetY>
+      </li>
+      <li Class="CompProperties_Flickable" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_UnfinishedGolemBase">
+    <defName>DC_UnfinishedGhost</defName>
+    <label>unfinished ghost</label>
+    <description>An unfinished ghost.</description>
+    <graphicData>
+      <texPath>Things/Item/Unfinished/UnfinishedSculpture</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(.7,.7)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_UnfinishedGolemBase">
+    <defName>DC_UnfinishedGhostUpgrade</defName>
+    <label>unfinished ghost upgrade</label>
+    <description>An unfinished ghost upgrade.</description>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Item/Unfinished/UnfinishedSculpture</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(.5,.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- ================= Golem definition ================= -->
+
+  <TorannMagic.TMDefs.TM_GolemDef>
+    <defName>DC_Golem_Ghost</defName>
+    <golemDef>DC_GhostGolem</golemDef>
+    <golemKindDef>DC_GhostGolemK</golemKindDef>
+    <golemWorkstationDef>DC_GhostGolem_Workstation</golemWorkstationDef>
+    <activationTicks>120</activationTicks>
+    <processorEvaluationTicks>300</processorEvaluationTicks>
+    <needs>
+      <li>TM_GolemEnergy</li>
+    </needs>
+    <hediffs>
+      <li>TM_GolemHD</li>
+    </hediffs>
+    <upgrades>
+      <li>DC_Ghost_Repair</li>
+      <li>DC_Ghost_MaxEnergy</li>
+      <li>DC_Ghost_EnergyEfficiency</li>
+      <li>DC_Ghost_EnergyRate</li>
+      <li>DC_Ghost_HealPower</li>
+      <li>DC_Ghost_Speed</li>
+    </upgrades>
+  </TorannMagic.TMDefs.TM_GolemDef>
+
+  <!-- ================= Upgrades ================= -->
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>DC_Ghost_Repair</defName>
+    <label>restore part</label>
+    <recipe>DC_Ghost_RepairBlock</recipe>
+    <maxLevel>0</maxLevel>
+    <workstationEffects>
+      <li Class="TorannMagic.Golems.GolemWorkstationEffect_RestorePart" />
+    </workstationEffects>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>DC_Ghost_MaxEnergy</defName>
+    <label>energy storage</label>
+    <description>Increases maximum energy by 100 per level. Starting max energy is 400.</description>
+    <recipe>DC_Ghost_EnergyMax</recipe>
+    <bodypart>TM_Wood_Reserves</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <maxLevel>3</maxLevel>
+    <workstationCapacity>EnergyMax</workstationCapacity>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>DC_Ghost_EnergyEfficiency</defName>
+    <label>energy efficiency</label>
+    <description>Increases energy efficiency by 5% per level. Starting energy efficiency is 25%.</description>
+    <recipe>DC_Ghost_EnergyConverter</recipe>
+    <bodypart>Wood_SlotA</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <maxLevel>5</maxLevel>
+    <workstationCapacity>Efficiency</workstationCapacity>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>DC_Ghost_EnergyRate</defName>
+    <label>energy regeneration</label>
+    <description>Increases energy charge rate by 15% per level. Starting recharge rate is 25 energy/hour.</description>
+    <recipe>DC_Ghost_EnergyRegen</recipe>
+    <bodypart>Wood_SlotB</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <maxLevel>5</maxLevel>
+    <workstationCapacity>EnergyRegeneration</workstationCapacity>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>DC_Ghost_HealPower</defName>
+    <label>healing power</label>
+    <description>Each pulse (every 3 seconds) heals the most injured friendly pawn within 8 cells:
+Wounds per pulse:	[2] +1 per level
+Healing per wound:	[4] +2 per level
+Costs 6 energy per pulse that heals someone.</description>
+    <recipe>DC_Ghost_HealPower</recipe>
+    <bodypart>TM_Wood_Focus</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <maxLevel>3</maxLevel>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>DC_Ghost_Speed</defName>
+    <label>levitation tier</label>
+    <description>Increases stats:
+Movement:	+[15%/30%/45%]
+Health:		+[10%/20%/30%]</description>
+    <maxLevel>3</maxLevel>
+    <recipe>DC_Ghost_Speed</recipe>
+    <bodypart>TM_Wood_Core</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <occupiedPart>TM_Wood_Core</occupiedPart>
+    <lifeStages>
+      <li>DC_GhostLS</li>
+      <li>DC_GhostLS1</li>
+      <li>DC_GhostLS2</li>
+      <li>DC_GhostLS3</li>
+    </lifeStages>
+    <drawUndrafted>false</drawUndrafted>
+    <drawOnlyWhenActive>false</drawOnlyWhenActive>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <!-- ================= Upgrade recipes (bills on the dormant ghost) ================= -->
+
+  <RecipeDef Name="DC_Ghost_Recipe_Base" ParentName="Golem_Recipe_Base" Abstract="True">
+    <workSkillLearnFactor>.6</workSkillLearnFactor>
+    <unfinishedThingDef>DC_UnfinishedGhostUpgrade</unfinishedThingDef>
+    <recipeUsers>
+      <li>DC_GhostGolem_Workstation</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Ghost_Recipe_Base">
+    <defName>DC_Ghost_RepairBlock</defName>
+    <label>part restoration</label>
+    <description>Replaces missing ghost parts that do not require an upgrade.</description>
+    <jobString>restoring ghost</jobString>
+    <workAmount>1000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Jade</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Jade</li><li>RawMagicyte</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Ghost_Recipe_Base">
+    <defName>DC_Ghost_EnergyMax</defName>
+    <label>energy cell</label>
+    <description>Creates an energy cell that increases maximum energy by 100 per cell.</description>
+    <jobString>creating energy cell</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RawMagicyte</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Ghost_Recipe_Base">
+    <defName>DC_Ghost_EnergyConverter</defName>
+    <label>energy converter</label>
+    <description>Increases the efficiency of energy absorbed and used by the ghost by 5%.</description>
+    <jobString>constructing energy converter</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>30</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RawMagicyte</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Ghost_Recipe_Base">
+    <defName>DC_Ghost_EnergyRegen</defName>
+    <label>energy generator</label>
+    <description>Increases the energy regeneration rate of the ghost by 15% per level.</description>
+    <jobString>constructing energy generator</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>4</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>40</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Jade</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RawMagicyte</li><li>Silver</li><li>Jade</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Ghost_Recipe_Base">
+    <defName>DC_Ghost_HealPower</defName>
+    <label>healing focus</label>
+    <description>Attunes the ghost's core to living flesh. Each level heals one more wound per pulse and 2 more per wound.</description>
+    <jobString>attuning healing focus</jobString>
+    <skillRequirements>
+      <Crafting>5</Crafting>
+    </skillRequirements>
+    <workAmount>3000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Jade</li></thingDefs></filter>
+        <count>25</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>40</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>MedicineHerbal</li></thingDefs></filter>
+        <count>3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Jade</li><li>RawMagicyte</li><li>MedicineHerbal</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Ghost_Recipe_Base">
+    <defName>DC_Ghost_Speed</defName>
+    <label>levitation tier</label>
+    <description>Strengthens the ghost's levitation field each level [1,2,3]:
+Movement:	+[15/30/45]%
+Health:		+[10/20/30]%</description>
+    <jobString>strengthening levitation field</jobString>
+    <skillRequirements>
+      <Crafting>5</Crafting>
+    </skillRequirements>
+    <workAmount>4000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Jade</li></thingDefs></filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>30</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Jade</li><li>RawMagicyte</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+</Defs>

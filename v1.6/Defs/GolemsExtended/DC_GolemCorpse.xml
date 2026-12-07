@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    RoM flesh-type golems have MeatAmount 0, so vanilla "Butcher creature"
+    (disallowDoesntProduceMeat) never accepts their corpses and their
+    butcherProducts are lost. This recipe takes them apart for those products.
+  -->
+  <RecipeDef>
+    <defName>DC_DisassembleGolemCorpse</defName>
+    <label>disassemble golem corpse</label>
+    <description>Take apart a destroyed golem to recover the materials it was built from.</description>
+    <jobString>Disassembling golem.</jobString>
+    <workAmount>600</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <uiIconThing>Steel</uiIconThing>
+    <recipeUsers>
+      <li>TableButcher</li>
+      <li>CraftingSpot</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Corpse_TM_MaharalGolem</li>
+            <li>Corpse_TM_HollowGolem</li>
+            <li>Corpse_TM_StrawGolem</li>
+            <li>Corpse_TM_WoodGolem</li>
+            <li>Corpse_TM_SilkGolem</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <specialProducts>
+      <li>Butchery</li>
+    </specialProducts>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Corpse_TM_MaharalGolem</li>
+        <li>Corpse_TM_HollowGolem</li>
+        <li>Corpse_TM_StrawGolem</li>
+        <li>Corpse_TM_WoodGolem</li>
+        <li>Corpse_TM_SilkGolem</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+</Defs>
