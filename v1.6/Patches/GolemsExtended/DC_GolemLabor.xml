@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!--
+    RoM combat golems (all stone types, Maharal, Flesh) get colony work: Mining, Hauling, Basic (all priority 3).
+      1. Work types go into each golem's RoM work list. RoM applies them when the golem wakes
+         (or when its Abilities window is closed) and shows them in that window as toggles.
+         Starting Mining skill: stone 8, Maharal 6, Flesh 4.
+      2. Their behavior trees get RoM's own golem work node (the one Wood/Straw/Silk use),
+         placed right after RoM's golem jobs, before the plain haul/clean nodes.
+    Each step only runs if the RoM def is there; nothing is removed.
+  -->
+
+  <!-- 1. Work types -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[@Name="TM_StoneGolem"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[@Name="TM_StoneGolem"]</xpath>
+      <value>
+        <golemWorkTypes>
+          <li><workTypeDef>Mining</workTypeDef><priority>3</priority><upgradedSkill>Mining</upgradedSkill><initialSkillLevel>8</initialSkillLevel></li>
+          <li><workTypeDef>Hauling</workTypeDef><priority>3</priority></li>
+          <li><workTypeDef>BasicWorker</workTypeDef><priority>3</priority></li>
+        </golemWorkTypes>
+      </value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Maharal"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Maharal"]</xpath>
+      <value>
+        <golemWorkTypes>
+          <li><workTypeDef>Mining</workTypeDef><priority>3</priority><upgradedSkill>Mining</upgradedSkill><initialSkillLevel>6</initialSkillLevel></li>
+          <li><workTypeDef>Hauling</workTypeDef><priority>3</priority></li>
+          <li><workTypeDef>BasicWorker</workTypeDef><priority>3</priority></li>
+        </golemWorkTypes>
+      </value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Flesh"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Flesh"]</xpath>
+      <value>
+        <golemWorkTypes>
+          <li><workTypeDef>Mining</workTypeDef><priority>3</priority><upgradedSkill>Mining</upgradedSkill><initialSkillLevel>4</initialSkillLevel></li>
+          <li><workTypeDef>Hauling</workTypeDef><priority>3</priority></li>
+          <li><workTypeDef>BasicWorker</workTypeDef><priority>3</priority></li>
+        </golemWorkTypes>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- 2. Work node in their behavior trees (stone types share TM_Golem_StoneBehavior) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThinkTreeDef[defName="TM_Golem_StoneBehavior"]/thinkRoot/subNodes[not(li[@Class="TorannMagic.Golems.JobGiver_Work"])]/li[@Class="TorannMagic.Golems.JobGiver_GolemJobs"]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/ThinkTreeDef[defName="TM_Golem_StoneBehavior"]/thinkRoot/subNodes/li[@Class="TorannMagic.Golems.JobGiver_GolemJobs"]</xpath>
+      <order>Append</order>
+      <value><li Class="TorannMagic.Golems.JobGiver_Work"/></value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThinkTreeDef[defName="TM_Golem_MaharalBehavior"]/thinkRoot/subNodes[not(li[@Class="TorannMagic.Golems.JobGiver_Work"])]/li[@Class="TorannMagic.Golems.JobGiver_GolemJobs"]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/ThinkTreeDef[defName="TM_Golem_MaharalBehavior"]/thinkRoot/subNodes/li[@Class="TorannMagic.Golems.JobGiver_GolemJobs"]</xpath>
+      <order>Append</order>
+      <value><li Class="TorannMagic.Golems.JobGiver_Work"/></value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThinkTreeDef[defName="TM_Golem_FleshBehavior"]/thinkRoot/subNodes[not(li[@Class="TorannMagic.Golems.JobGiver_Work"])]/li[@Class="TorannMagic.Golems.JobGiver_GolemJobs"]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/ThinkTreeDef[defName="TM_Golem_FleshBehavior"]/thinkRoot/subNodes/li[@Class="TorannMagic.Golems.JobGiver_GolemJobs"]</xpath>
+      <order>Append</order>
+      <value><li Class="TorannMagic.Golems.JobGiver_Work"/></value>
+    </match>
+  </Operation>
+
+  <!-- 3. Skills tab on every RoM golem (the tab hides itself on golems without work types) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[@Name="TM_Golem_Base"]/inspectorTabs[not(li="TorannMagic.Golems.Extended.ITab_GolemSkills")]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/ThingDef[@Name="TM_Golem_Base"]/inspectorTabs/li[1]</xpath>
+      <order>Append</order>
+      <value><li>TorannMagic.Golems.Extended.ITab_GolemSkills</li></value>
+    </match>
+  </Operation>
+
+</Patch>

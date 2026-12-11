@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Golemancer arms (items only, no code): a one-handed melee wand that also fires a short arcane bolt,
+    and a sidearm orb. Both are crafted like the Rim of Magic wands (fueled smithy, arcane crafting research).
+    The orb's enchantment raises the golemancer's mana pool and regeneration; golems are fed by that mana.
+  -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>DC_Projectile_ArcaneSpark</defName>
+    <label>arcane spark</label>
+    <graphicData>
+      <texPath>Spells/arcanebolt1</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>TM_Arcane</damageDef>
+      <damageAmountBase>9</damageAmountBase>
+      <speed>45</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_BaseWand">
+    <defName>DC_GolemancerWand</defName>
+    <label>golemancer's wand</label>
+    <description>A short, one-handed wand for close work. It is used as a melee weapon, but it also throws arcane sparks at targets up to four cells away.
+
+Enchanted: Energy Regen +5%, Damage Boost +10%.</description>
+    <graphicData>
+      <texPath>Items/weapons/wand_fir</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(150,120,255)</color>
+    </graphicData>
+    <soundInteract>Interact_Revolver</soundInteract>
+    <statBases>
+      <WorkToMake>8000</WorkToMake>
+      <MarketValue>420</MarketValue>
+      <Mass>0.8</Mass>
+      <AccuracyTouch>0.95</AccuracyTouch>
+      <AccuracyShort>0.85</AccuracyShort>
+      <AccuracyMedium>0.70</AccuracyMedium>
+      <AccuracyLong>0.55</AccuracyLong>
+      <RangedWeapon_Cooldown>1.2</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>20</Steel>
+      <WoodLog>30</WoodLog>
+      <RawMagicyte>30</RawMagicyte>
+      <Jade>10</Jade>
+    </costList>
+    <comps>
+      <li Class="TorannMagic.Enchantment.CompProperties_EnchantedItem">
+        <hasEnchantment>true</hasEnchantment>
+        <mpRegenRate>0.05</mpRegenRate>
+        <mpRegenRateTier>Minor</mpRegenRateTier>
+        <arcaneDmg>0.10</arcaneDmg>
+        <arcaneDmgTier>Crafted</arcaneDmgTier>
+      </li>
+    </comps>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>DC_Projectile_ArcaneSpark</defaultProjectile>
+        <warmupTime>0.6</warmupTime>
+        <range>4.9</range>
+        <soundCast>TM_Woosh</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>5</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>wand</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8</power>
+        <cooldownTime>1.1</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_BaseWand">
+    <defName>DC_SidearmOrb</defName>
+    <label>sidearm orb</label>
+    <description>A palm-sized orb of bound arcane energy carried as a sidearm. Its enchantment constantly feeds the golemancer's mana, which keeps the golems running.
+
+Fires a small arcane bolt (range 24).
+
+Enchanted: Max Energy +15%, Energy Regen +15%.</description>
+    <graphicData>
+      <texPath>Items/Gemstones/magicyte_raw/magicyte_raw_c</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(120,200,255)</color>
+    </graphicData>
+    <statBases>
+      <WorkToMake>9000</WorkToMake>
+      <MarketValue>520</MarketValue>
+      <Mass>0.6</Mass>
+    </statBases>
+    <costList>
+      <Steel>10</Steel>
+      <RawMagicyte>50</RawMagicyte>
+      <Jade>20</Jade>
+    </costList>
+    <comps>
+      <li Class="TorannMagic.Enchantment.CompProperties_EnchantedItem">
+        <hasEnchantment>true</hasEnchantment>
+        <maxMP>0.15</maxMP>
+        <maxMPTier>Minor</maxMPTier>
+        <mpRegenRate>0.15</mpRegenRate>
+        <mpRegenRateTier>Minor</mpRegenRateTier>
+      </li>
+    </comps>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>DC_SidearmOrbBolt</defaultProjectile>
+        <warmupTime>1.2</warmupTime>
+        <range>24</range>
+        <soundCast>TM_Woosh</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>6</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>orb</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>4</power>
+        <cooldownTime>1.6</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- Plain bullet (RoM spell projectiles need a mage caster, so the orb gets its own) -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>DC_SidearmOrbBolt</defName>
+    <label>arcane bolt</label>
+    <graphicData>
+      <texPath>Spells/MagicMissile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>8</damageAmountBase>
+      <armorPenetrationBase>0.12</armorPenetrationBase>
+      <speed>55</speed>
+    </projectile>
+  </ThingDef>
+
+</Defs>

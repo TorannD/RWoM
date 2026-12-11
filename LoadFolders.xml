@@ -28,5 +28,8 @@
   <v1.6>
     <li>/</li>
 	<li>v1.6</li>
+	<!-- Golem integrations with other mods: each folder loads only when that mod is active (see GOLEM_CHANGES.md) -->
+	<li IfModActive="asunib.RulesOfEngagement">v1.6/Mods/RulesOfEngagement</li>
+	<li IfModActive="DankPyon.Medieval.Overhaul">v1.6/Mods/MedievalOverhaul</li>
   </v1.6>
 </loadFolders>

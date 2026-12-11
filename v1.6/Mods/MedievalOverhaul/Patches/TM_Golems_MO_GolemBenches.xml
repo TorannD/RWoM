@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!--
+    Medieval Overhaul: move two RoM golem recipes to medieval benches.
+      Silk golem:  hand tailor bench only (drops the electric tailor bench).
+      Mecha-golem: anvil instead of the machining table, needs Engineering in addition to RoM's mecha golem research;
+                   the 4 advanced components are replaced by 150 raw magicyte,
+                   and the 10 components by Medieval Overhaul's basic components.
+    Medieval Overhaul only (this folder is loaded through LoadFolders.xml); each step only if the RoM def exists.
+  -->
+  <Operation Class="PatchOperationSequence">
+      <success>Always</success>
+      <operations>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ThingDef[defName="TM_SilkGolem_Workstation"]/recipeMaker/recipeUsers</xpath>
+          <match Class="PatchOperationReplace">
+            <xpath>Defs/ThingDef[defName="TM_SilkGolem_Workstation"]/recipeMaker/recipeUsers</xpath>
+            <value>
+              <recipeUsers>
+                <li>HandTailoringBench</li>
+              </recipeUsers>
+            </value>
+          </match>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ThingDef[defName="TM_MechaGolem_Workstation"]/recipeMaker/recipeUsers</xpath>
+          <match Class="PatchOperationReplace">
+            <xpath>Defs/ThingDef[defName="TM_MechaGolem_Workstation"]/recipeMaker/recipeUsers</xpath>
+            <value>
+              <recipeUsers>
+                <li>DankPyon_Anvil</li>
+              </recipeUsers>
+            </value>
+          </match>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ThingDef[defName="TM_MechaGolem_Workstation"]/recipeMaker[not(researchPrerequisites)]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="TM_MechaGolem_Workstation"]/recipeMaker</xpath>
+            <value>
+              <researchPrerequisites>
+                <li>DankPyon_Engineering</li>
+              </researchPrerequisites>
+            </value>
+          </match>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ThingDef[defName="TM_MechaGolem_Workstation"]/costList/ComponentSpacer</xpath>
+          <match Class="PatchOperationSequence">
+            <operations>
+              <li Class="PatchOperationRemove">
+                <xpath>Defs/ThingDef[defName="TM_MechaGolem_Workstation"]/costList/ComponentSpacer</xpath>
+              </li>
+              <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="TM_MechaGolem_Workstation"]/costList</xpath>
+                <value>
+                  <RawMagicyte>150</RawMagicyte>
+                </value>
+              </li>
+            </operations>
+          </match>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ThingDef[defName="TM_MechaGolem_Workstation"]/costList/ComponentIndustrial</xpath>
+          <match Class="PatchOperationReplace">
+            <xpath>Defs/ThingDef[defName="TM_MechaGolem_Workstation"]/costList/ComponentIndustrial</xpath>
+            <value>
+              <DankPyon_ComponentBasic>10</DankPyon_ComponentBasic>
+            </value>
+          </match>
+        </li>
+      </operations>
+  </Operation>
+
+</Patch>

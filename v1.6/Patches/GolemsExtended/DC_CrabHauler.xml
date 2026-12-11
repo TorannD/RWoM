@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Let crafters work upgrade bills on the dormant crab hauler (RoM lists golem workstations explicitly). -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/WorkGiverDef[defName="DoBillsGolemBuilding"]/fixedBillGiverDefs</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/WorkGiverDef[defName="DoBillsGolemBuilding"]/fixedBillGiverDefs</xpath>
+      <value>
+        <li>DC_CrabHauler_Workstation</li>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- RoM picks each golem's work behavior by pawn kind; without this the crab would never haul or recharge. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThinkTreeDef[defName="TM_Golem_BehaviorCore"]/thinkRoot/subNodes</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThinkTreeDef[defName="TM_Golem_BehaviorCore"]/thinkRoot/subNodes</xpath>
+      <value>
+        <li Class="ThinkNode_ConditionalPawnKind">
+          <pawnKind>DC_CrabHaulerGolemK</pawnKind>
+          <subNodes>
+            <li Class="ThinkNode_Subtree">
+              <treeDef>DC_Golem_CrabBehavior</treeDef>
+              <leaveJoinableLordIfIssuesJob>true</leaveJoinableLordIfIssuesJob>
+            </li>
+          </subNodes>
+        </li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

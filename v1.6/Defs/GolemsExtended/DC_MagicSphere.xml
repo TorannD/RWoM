@@ -1,0 +1,809 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Magic sphere: a gem-cored orb golem (RoM golem framework), the combat sibling of the ghost.
+  Floats near its golemancer and dodges like the ghost (shares the ghost body and think trees).
+  Auto-casts elemental bolts (C#: CompMagicSphere) at the golemancer's target or the nearest enemy.
+  Element comes from the gem it is made of (Medieval Overhaul gems; unstuffed = arcane):
+    ruby = fire, sapphire = ice, amber = lightning, emerald = earth, citrine = arcane, onyx = death.
+  Re-attune with a bill on the dormant sphere: one spell scroll of the school (consumed) + magicyte.
+  Built at an art bench. Gem stuff is added by v1.6/Mods/MedievalOverhaul only when Medieval Overhaul is active.
+-->
+<Defs>
+
+  <!-- ================= Race ================= -->
+
+  <ThingDef ParentName="TM_Golem_Base">
+    <defName>DC_MagicSphereGolem</defName>
+    <label>magic sphere</label>
+    <description>A floating orb of gem light bound around a magicyte core. The sphere hurls elemental bolts at its golemancer's target, or at the nearest enemy, spending its own energy. Its element comes from the gem it was carved from and can be changed by feeding a spell scroll to the dormant sphere. It cannot work. It fights like a careful caster: it keeps out of melee reach at the edge of its bolt range, seeks cover from archers and gunners, dodges when hit, and hides behind its golemancer when badly hurt or out of energy.</description>
+    <soundImpactDefault>BulletImpact_Ground</soundImpactDefault>
+    <statBases>
+      <MarketValue>800</MarketValue>
+      <MoveSpeed>4.2</MoveSpeed>
+      <Mass>40</Mass>
+      <ComfyTemperatureMin>-200</ComfyTemperatureMin>
+      <ComfyTemperatureMax>200</ComfyTemperatureMax>
+      <ArmorRating_Blunt>0.45</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.4</ArmorRating_Sharp>
+      <ArmorRating_Heat>0.12</ArmorRating_Heat>
+      <PsychicSensitivity>1</PsychicSensitivity>
+      <MeatAmount>0</MeatAmount>
+      <Flammability>0</Flammability>
+    </statBases>
+    <race>
+      <thinkTreeMain>DC_SphereMain</thinkTreeMain>
+      <thinkTreeConstant>DC_SphereConstant</thinkTreeConstant>
+      <makesFootprints>false</makesFootprints>
+      <body>DC_GhostOrb</body>
+      <baseBodySize>0.7</baseBodySize>
+      <baseHealthScale>0.8</baseHealthScale>
+      <foodType>None</foodType>
+      <bloodDef>Filth_RubbleRock</bloodDef>
+      <intelligence>ToolUser</intelligence>
+      <fleshType>TM_Golem_Flesh</fleshType>
+      <useMeatFrom>Human</useMeatFrom>
+      <trainability>None</trainability>
+      <lifeStageAges>
+        <li><def>DC_GhostLS</def><minAge>0</minAge></li>
+        <li><def>DC_GhostLS1</def><minAge>0</minAge></li>
+        <li><def>DC_GhostLS2</def><minAge>0</minAge></li>
+        <li><def>DC_GhostLS3</def><minAge>0</minAge></li>
+      </lifeStageAges>
+      <soundMeleeDodge>Pawn_MeleeDodge</soundMeleeDodge>
+    </race>
+    <comps>
+      <li Class="TorannMagic.Golems.CompProperties_Golem" />
+      <li Class="TorannMagic.Golems.Extended.CompProperties_MagicSphere">
+        <range>18</range>
+        <cooldownTicks>150</cooldownTicks>
+        <energyCost>5</energyCost>
+        <minEnergy>30</minEnergy>
+        <missChance>0.15</missChance>
+        <powerUpgrade>DC_Sphere_SpellPower</powerUpgrade>
+        <damagePerLevel>0.2</damagePerLevel>
+        <standoffMin>12</standoffMin>
+        <meleeDanger>8</meleeDanger>
+        <combatLeash>15</combatLeash>
+        <retreatLeash>22</retreatLeash>
+        <retreatHealth>0.5</retreatHealth>
+        <behindMargin>3</behindMargin>
+        <behindWeight>2.5</behindWeight>
+        <aheadWeight>1.5</aheadWeight>
+      </li>
+    </comps>
+    <butcherProducts>
+      <RawMagicyte>30</RawMagicyte>
+    </butcherProducts>
+  </ThingDef>
+
+  <PawnKindDef ParentName="TM_GolemKind_Base">
+    <defName>DC_MagicSphereGolemK</defName>
+    <race>DC_MagicSphereGolem</race>
+    <label>magic sphere</label>
+    <combatPower>90</combatPower>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Golems/MagicSphere/Sphere</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(0.78, 0.66, 1.0)</color>
+          <drawSize>0.85</drawSize>
+          <shadowData>
+            <volume>(0.3, 0.2, 0.1)</volume>
+            <offset>(0,0,-0.35)</offset>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Golems/MagicSphere/Sphere</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(0.78, 0.66, 1.0)</color>
+          <drawSize>0.9</drawSize>
+          <shadowData>
+            <volume>(0.3, 0.2, 0.1)</volume>
+            <offset>(0,0,-0.35)</offset>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Golems/MagicSphere/Sphere</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(0.78, 0.66, 1.0)</color>
+          <drawSize>0.95</drawSize>
+          <shadowData>
+            <volume>(0.3, 0.2, 0.1)</volume>
+            <offset>(0,0,-0.35)</offset>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Golems/MagicSphere/Sphere</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(0.78, 0.66, 1.0)</color>
+          <drawSize>1</drawSize>
+          <shadowData>
+            <volume>(0.3, 0.2, 0.1)</volume>
+            <offset>(0,0,-0.35)</offset>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- ================= Workstation (dormant sphere), made at an art bench ================= -->
+
+  <ThingDef ParentName="TM_GolemBuildingBase">
+    <defName>DC_MagicSphere_Workstation</defName>
+    <label>dormant magic sphere</label>
+    <description>A gem orb resting on a stone plinth, a magicyte core pulsing inside. When activated it rises as a magic sphere: a floating caster that stays beside its golemancer and hurls elemental bolts at enemies.
+
+Element by gem: ruby fire, sapphire ice, amber lightning, emerald earth, citrine arcane, onyx death. To change it, add an attunement bill here; it uses one spell scroll of that school.
+
+While dormant, the sphere may be modified or upgraded. It recharges energy slowly on its own. This golem takes up to 3 seconds to activate.</description>
+    <castEdgeShadows>true</castEdgeShadows>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <graphicData>
+      <texPath>Golems/MagicSphere/Sphere_Workstation</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <color>(0.78, 0.66, 1.0)</color>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <uiIconPath>Golems/MagicSphere/Sphere_Icon</uiIconPath>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>true</rotatable>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Mass>40</Mass>
+      <Beauty>12</Beauty>
+      <WorkToMake>3000</WorkToMake>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <recipeMaker>
+      <unfinishedThingDef>DC_UnfinishedMagicSphere</unfinishedThingDef>
+      <recipeUsers Inherit="false">
+        <li>TableSculpting</li>
+      </recipeUsers>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Artistic</workSkill>
+      <effectWorking>Sculpt</effectWorking>
+      <soundWorking>Recipe_Sculpt</soundWorking>
+      <skillRequirements>
+        <Artistic>5</Artistic>
+      </skillRequirements>
+    </recipeMaker>
+    <costList>
+      <Silver>20</Silver>
+      <RawMagicyte>150</RawMagicyte>
+    </costList>
+    <comps>
+      <li Class="TorannMagic.Golems.CompProperties_GolemEnergyHandler">
+        <storedEnergyMax>400</storedEnergyMax>
+        <storedEnergyMaxUpgradeIncrease>100</storedEnergyMaxUpgradeIncrease>
+        <storedEnergyMaxUpgrades>3</storedEnergyMaxUpgrades>
+        <conversionEfficiency>0.25</conversionEfficiency>
+        <conversionEfficiencyUpgradeIncrease>.05</conversionEfficiencyUpgradeIncrease>
+        <conversionEfficiencyMaxUpgrades>5</conversionEfficiencyMaxUpgrades>
+        <selfChargePerHour>25</selfChargePerHour>
+        <selfChargeUpgradeFactor>.15</selfChargeUpgradeFactor>
+        <shortCircuitInRain>false</shortCircuitInRain>
+        <transmitsPower>false</transmitsPower>
+        <energyColor>(0.7, 0.5, 1.0)</energyColor>
+        <energyBarOffsetX>0</energyBarOffsetX>
+        <energyBarOffsetY>.1</energyBarOffsetY>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="TorannMagic.Golems.Extended.CompProperties_SphereElement" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_UnfinishedGolemBase">
+    <defName>DC_UnfinishedMagicSphere</defName>
+    <label>unfinished magic sphere</label>
+    <description>An unfinished magic sphere.</description>
+    <graphicData>
+      <texPath>Things/Item/Unfinished/UnfinishedSculpture</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(.7,.7)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_UnfinishedGolemBase">
+    <defName>DC_UnfinishedMagicSphereUpgrade</defName>
+    <label>unfinished magic sphere upgrade</label>
+    <description>An unfinished magic sphere upgrade.</description>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Item/Unfinished/UnfinishedSculpture</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(.5,.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- ================= Golem definition ================= -->
+
+  <TorannMagic.TMDefs.TM_GolemDef>
+    <defName>DC_Golem_MagicSphere</defName>
+    <golemDef>DC_MagicSphereGolem</golemDef>
+    <golemKindDef>DC_MagicSphereGolemK</golemKindDef>
+    <golemWorkstationDef>DC_MagicSphere_Workstation</golemWorkstationDef>
+    <activationTicks>120</activationTicks>
+    <processorEvaluationTicks>300</processorEvaluationTicks>
+    <needs>
+      <li>TM_GolemEnergy</li>
+    </needs>
+    <hediffs>
+      <li>TM_GolemHD</li>
+    </hediffs>
+    <upgrades>
+      <li>DC_Sphere_Repair</li>
+      <li>DC_Sphere_MaxEnergy</li>
+      <li>DC_Sphere_EnergyEfficiency</li>
+      <li>DC_Sphere_EnergyRate</li>
+      <li>DC_Sphere_SpellPower</li>
+      <li>DC_Sphere_Speed</li>
+    </upgrades>
+  </TorannMagic.TMDefs.TM_GolemDef>
+
+  <!-- ================= Upgrades ================= -->
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>DC_Sphere_Repair</defName>
+    <label>restore part</label>
+    <recipe>DC_Sphere_RepairBlock</recipe>
+    <maxLevel>0</maxLevel>
+    <workstationEffects>
+      <li Class="TorannMagic.Golems.GolemWorkstationEffect_RestorePart" />
+    </workstationEffects>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>DC_Sphere_MaxEnergy</defName>
+    <label>energy storage</label>
+    <description>Increases maximum energy by 100 per level. Starting max energy is 400.</description>
+    <recipe>DC_Sphere_EnergyMax</recipe>
+    <bodypart>TM_Wood_Reserves</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <maxLevel>3</maxLevel>
+    <workstationCapacity>EnergyMax</workstationCapacity>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>DC_Sphere_EnergyEfficiency</defName>
+    <label>energy efficiency</label>
+    <description>Increases energy efficiency by 5% per level. Starting energy efficiency is 25%.</description>
+    <recipe>DC_Sphere_EnergyConverter</recipe>
+    <bodypart>Wood_SlotA</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <maxLevel>5</maxLevel>
+    <workstationCapacity>Efficiency</workstationCapacity>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>DC_Sphere_EnergyRate</defName>
+    <label>energy regeneration</label>
+    <description>Increases energy charge rate by 15% per level. Starting recharge rate is 25 energy/hour.</description>
+    <recipe>DC_Sphere_EnergyRegen</recipe>
+    <bodypart>Wood_SlotB</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <maxLevel>5</maxLevel>
+    <workstationCapacity>EnergyRegeneration</workstationCapacity>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>DC_Sphere_SpellPower</defName>
+    <label>spell focus</label>
+    <description>Each level adds 20% bolt damage and casts 10% faster.
+A bolt every 2.5 seconds at enemies within 18 cells, costing 5 energy. Stops casting below 30 energy.</description>
+    <recipe>DC_Sphere_SpellPower</recipe>
+    <bodypart>TM_Wood_Focus</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <maxLevel>3</maxLevel>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>DC_Sphere_Speed</defName>
+    <label>levitation tier</label>
+    <description>Increases stats:
+Movement:	+[15%/30%/45%]
+Health:		+[10%/20%/30%]</description>
+    <maxLevel>3</maxLevel>
+    <recipe>DC_Sphere_Speed</recipe>
+    <bodypart>TM_Wood_Core</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <occupiedPart>TM_Wood_Core</occupiedPart>
+    <lifeStages>
+      <li>DC_GhostLS</li>
+      <li>DC_GhostLS1</li>
+      <li>DC_GhostLS2</li>
+      <li>DC_GhostLS3</li>
+    </lifeStages>
+    <drawUndrafted>false</drawUndrafted>
+    <drawOnlyWhenActive>false</drawOnlyWhenActive>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <!-- ================= Bills on the dormant sphere ================= -->
+
+  <RecipeDef Name="DC_Sphere_Recipe_Base" ParentName="Golem_Recipe_Base" Abstract="True">
+    <workSkillLearnFactor>.6</workSkillLearnFactor>
+    <unfinishedThingDef>DC_UnfinishedMagicSphereUpgrade</unfinishedThingDef>
+    <recipeUsers>
+      <li>DC_MagicSphere_Workstation</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Sphere_Recipe_Base">
+    <defName>DC_Sphere_RepairBlock</defName>
+    <label>part restoration</label>
+    <description>Replaces missing magic sphere parts that do not require an upgrade.</description>
+    <jobString>restoring magic sphere</jobString>
+    <workAmount>1000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>15</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Silver</li><li>RawMagicyte</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Sphere_Recipe_Base">
+    <defName>DC_Sphere_EnergyMax</defName>
+    <label>energy cell</label>
+    <description>Creates an energy cell that increases maximum energy by 100 per cell.</description>
+    <jobString>creating energy cell</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RawMagicyte</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Sphere_Recipe_Base">
+    <defName>DC_Sphere_EnergyConverter</defName>
+    <label>energy converter</label>
+    <description>Increases the efficiency of energy absorbed and used by the magic sphere by 5%.</description>
+    <jobString>constructing energy converter</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>30</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Silver</li><li>RawMagicyte</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Sphere_Recipe_Base">
+    <defName>DC_Sphere_EnergyRegen</defName>
+    <label>energy generator</label>
+    <description>Increases the energy regeneration rate of the magic sphere by 15% per level.</description>
+    <jobString>constructing energy generator</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>40</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Silver</li><li>RawMagicyte</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Sphere_Recipe_Base">
+    <defName>DC_Sphere_SpellPower</defName>
+    <label>spell focus</label>
+    <description>Sharpens the sphere's focus. Each level adds 20% bolt damage and casts 10% faster.</description>
+    <jobString>attuning spell focus</jobString>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+    <workAmount>3000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>50</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Silver</li><li>RawMagicyte</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Sphere_Recipe_Base">
+    <defName>DC_Sphere_Speed</defName>
+    <label>levitation tier</label>
+    <description>Strengthens the sphere's levitation field each level [1,2,3]:
+Movement:	+[15/30/45]%
+Health:		+[10/20/30]%</description>
+    <jobString>strengthening levitation field</jobString>
+    <skillRequirements>
+      <Crafting>5</Crafting>
+    </skillRequirements>
+    <workAmount>4000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>30</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Silver</li><li>RawMagicyte</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Sphere_Recipe_Base">
+    <defName>DC_Sphere_Attune_Fire</defName>
+    <label>attune to fire</label>
+    <description>Re-attunes the dormant sphere so it casts fire bolts. Uses up one fire spell scroll.</description>
+    <jobString>attuning sphere to fire</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>SpellOf_Firestorm</li><li>SpellOf_HeatShield</li><li>SpellOf_DryGround</li><li>SpellOf_CauterizeWound</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>SpellOf_Firestorm</li><li>SpellOf_HeatShield</li><li>SpellOf_DryGround</li><li>SpellOf_CauterizeWound</li><li>RawMagicyte</li></thingDefs></fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.SphereAttuneExtension">
+        <element>Fire</element>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Sphere_Recipe_Base">
+    <defName>DC_Sphere_Attune_Ice</defName>
+    <label>attune to ice</label>
+    <description>Re-attunes the dormant sphere so it casts ice bolts. Uses up one ice spell scroll.</description>
+    <jobString>attuning sphere to ice</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>SpellOf_Blizzard</li><li>SpellOf_AlterStorm</li><li>SpellOf_WetGround</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>SpellOf_Blizzard</li><li>SpellOf_AlterStorm</li><li>SpellOf_WetGround</li><li>RawMagicyte</li></thingDefs></fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.SphereAttuneExtension">
+        <element>Ice</element>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Sphere_Recipe_Base">
+    <defName>DC_Sphere_Attune_Lightning</defName>
+    <label>attune to lightning</label>
+    <description>Re-attunes the dormant sphere so it casts lightning bolts. Uses up one lightning spell scroll.</description>
+    <jobString>attuning sphere to lightning</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>SpellOf_EyeOfTheStorm</li><li>SpellOf_ChargeBattery</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>SpellOf_EyeOfTheStorm</li><li>SpellOf_ChargeBattery</li><li>RawMagicyte</li></thingDefs></fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.SphereAttuneExtension">
+        <element>Lightning</element>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Sphere_Recipe_Base">
+    <defName>DC_Sphere_Attune_Earth</defName>
+    <label>attune to earth</label>
+    <description>Re-attunes the dormant sphere so it casts earth bolts. Uses up one earth spell scroll.</description>
+    <jobString>attuning sphere to earth</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>SpellOf_Meteor</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>SpellOf_Meteor</li><li>RawMagicyte</li></thingDefs></fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.SphereAttuneExtension">
+        <element>Earth</element>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Sphere_Recipe_Base">
+    <defName>DC_Sphere_Attune_Arcane</defName>
+    <label>attune to arcane</label>
+    <description>Re-attunes the dormant sphere so it casts arcane bolts. Uses up one arcane spell scroll.</description>
+    <jobString>attuning sphere to arcane</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>SpellOf_ArcaneBolt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>SpellOf_ArcaneBolt</li><li>RawMagicyte</li></thingDefs></fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.SphereAttuneExtension">
+        <element>Arcane</element>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="DC_Sphere_Recipe_Base">
+    <defName>DC_Sphere_Attune_Death</defName>
+    <label>attune to death</label>
+    <description>Re-attunes the dormant sphere so it casts death bolts. Uses up one death spell scroll.</description>
+    <jobString>attuning sphere to death</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>SpellOf_LichForm</li><li>SpellOf_ConsumeCorpse_Mass</li><li>SpellOf_BloodMoon</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>SpellOf_LichForm</li><li>SpellOf_ConsumeCorpse_Mass</li><li>SpellOf_BloodMoon</li><li>RawMagicyte</li></thingDefs></fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.SphereAttuneExtension">
+        <element>Death</element>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <!-- ================= Bolts (own projectiles: RoM spell projectiles need a mage caster) ================= -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>DC_SphereBolt_Fire</defName>
+    <label>fire bolt</label>
+    <thingClass>TorannMagic.Golems.Extended.Projectile_SphereBolt</thingClass>
+    <graphicData>
+      <texPath>Spells/firebolt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>(1, 1.4)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Firebolt</damageDef>
+      <damageAmountBase>11</damageAmountBase>
+      <armorPenetrationBase>0.15</armorPenetrationBase>
+      <speed>55</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>DC_SphereBolt_Ice</defName>
+    <label>ice bolt</label>
+    <thingClass>TorannMagic.Golems.Extended.Projectile_SphereBolt</thingClass>
+    <graphicData>
+      <texPath>Spells/Icebolt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>(1, 1.2)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Iceshard</damageDef>
+      <damageAmountBase>12</damageAmountBase>
+      <armorPenetrationBase>0.2</armorPenetrationBase>
+      <speed>55</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>DC_SphereBolt_Lightning</defName>
+    <label>lightning bolt</label>
+    <thingClass>TorannMagic.Golems.Extended.Projectile_SphereBolt</thingClass>
+    <graphicData>
+      <texPath>Spells/LightningBolt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>(0.8, 1.4)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>TM_Lightning</damageDef>
+      <damageAmountBase>9</damageAmountBase>
+      <armorPenetrationBase>0.3</armorPenetrationBase>
+      <speed>90</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>DC_SphereBolt_Earth</defName>
+    <label>earth bolt</label>
+    <thingClass>TorannMagic.Golems.Extended.Projectile_SphereBolt</thingClass>
+    <graphicData>
+      <texPath>Spells/meteor1</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(0.55, 0.55)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Blunt</damageDef>
+      <damageAmountBase>16</damageAmountBase>
+      <armorPenetrationBase>0.25</armorPenetrationBase>
+      <speed>38</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>DC_SphereBolt_Arcane</defName>
+    <label>arcane bolt</label>
+    <thingClass>TorannMagic.Golems.Extended.Projectile_SphereBolt</thingClass>
+    <graphicData>
+      <texPath>Spells/arcanebolt1</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>(0.9, 0.9)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>TM_Arcane</damageDef>
+      <damageAmountBase>11</damageAmountBase>
+      <armorPenetrationBase>0.5</armorPenetrationBase>
+      <speed>60</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>DC_SphereBolt_Death</defName>
+    <label>death bolt</label>
+    <thingClass>TorannMagic.Golems.Extended.Projectile_SphereBolt</thingClass>
+    <graphicData>
+      <texPath>Spells/shadowbolt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>TM_Shadow</damageDef>
+      <damageAmountBase>12</damageAmountBase>
+      <armorPenetrationBase>0.3</armorPenetrationBase>
+      <speed>50</speed>
+    </projectile>
+  </ThingDef>
+
+  <!-- ================= AI (C#: SphereTactics.cs) ================= -->
+
+  <ThinkTreeDef>
+    <defName>DC_SphereMain</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="TorannMagic.Golems.JobGiver_GolemDespawning" />
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Downed</treeDef>
+        </li>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>TM_Golem_BurningResponse</treeDef>
+        </li>
+        <li Class="ThinkNode_QueuedJob" />
+
+        <!-- drafted: obey orders only -->
+        <li Class="ThinkNode_ConditionalDrafted">
+          <subNodes>
+            <li Class="ThinkNode_Tagger">
+              <tagToGive>DraftedOrder</tagToGive>
+              <subNodes>
+                <li Class="JobGiver_MoveToStandable" />
+                <li Class="JobGiver_Orders" />
+              </subNodes>
+            </li>
+          </subNodes>
+        </li>
+
+        <li Class="TorannMagic.Golems.ThinkNode_ConditionalShouldDespawn">
+          <subNodes>
+            <li Class="ThinkNode_Tagger">
+              <tagToGive>Misc</tagToGive>
+              <subNodes>
+                <li Class="TorannMagic.Golems.JobGiver_GolemForceGotoDespawn" />
+              </subNodes>
+            </li>
+          </subNodes>
+        </li>
+
+        <li Class="ThinkNode_Subtree">
+          <treeDef>LordDuty</treeDef>
+        </li>
+
+        <li Class="TorannMagic.Golems.ThinkNode_ConditionalPlayerGolem">
+          <subNodes>
+            <!-- in combat: hold a standoff cell (kites out of melee, seeks cover, hides when hurt) -->
+            <li Class="TorannMagic.Golems.Extended.JobGiver_SphereStandoff" />
+            <li Class="TorannMagic.Golems.JobGiver_GolemGetEnergy" />
+            <li Class="TorannMagic.Golems.Extended.JobGiver_GhostStayNear" />
+            <li Class="ThinkNode_Tagger">
+              <tagToGive>Idle</tagToGive>
+              <subNodes>
+                <li Class="JobGiver_WanderColony">
+                  <maxDanger>None</maxDanger>
+                  <ticksBetweenWandersRange>120~240</ticksBetweenWandersRange>
+                </li>
+              </subNodes>
+            </li>
+          </subNodes>
+        </li>
+
+        <li Class="ThinkNode_Tagger">
+          <tagToGive>Idle</tagToGive>
+          <subNodes>
+            <li Class="JobGiver_WanderAnywhere">
+              <maxDanger>Deadly</maxDanger>
+            </li>
+          </subNodes>
+        </li>
+        <li Class="JobGiver_IdleError" />
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+  <ThinkTreeDef>
+    <defName>DC_SphereConstant</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_ConditionalCanDoConstantThinkTreeJobNow">
+          <subNodes>
+            <!-- kite away from close melee enemies, fresh hits or exposed aim -->
+            <li Class="TorannMagic.Golems.Extended.JobGiver_SphereKite" />
+            <li Class="ThinkNode_Subtree">
+              <treeDef>JoinAutoJoinableCaravan</treeDef>
+            </li>
+            <li Class="ThinkNode_Subtree">
+              <treeDef>LordDutyConstant</treeDef>
+            </li>
+          </subNodes>
+        </li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+</Defs>
