@@ -3,8 +3,8 @@
   Magic sphere: a gem-cored orb golem (RoM golem framework), the combat sibling of the ghost.
   Floats near its golemancer and dodges like the ghost (shares the ghost body and think trees).
   Auto-casts elemental bolts (C#: CompMagicSphere) at the golemancer's target or the nearest enemy.
-  Element comes from the gem it is made of (Medieval Overhaul gems / RimFantasy amethyst):
-    ruby = fire, sapphire = ice, amber = lightning, emerald = earth, amethyst = arcane, onyx = death.
+  Element comes from the gem it is made of (Medieval Overhaul gems; unstuffed = arcane):
+    ruby = fire, sapphire = ice, amber = lightning, emerald = earth, citrine = arcane, onyx = death.
   Re-attune with a bill on the dormant sphere: one spell scroll of the school (consumed) + magicyte.
   Built at an art bench. Gem stuff is added by v1.6/Mods/MedievalOverhaul only when Medieval Overhaul is active.
 -->
@@ -140,7 +140,7 @@
     <label>dormant magic sphere</label>
     <description>A gem orb resting on a stone plinth, a magicyte core pulsing inside. When activated it rises as a magic sphere: a floating caster that stays beside its golemancer and hurls elemental bolts at enemies.
 
-Element by gem: ruby fire, sapphire ice, amber lightning, emerald earth, amethyst arcane, onyx death. To change it, add an attunement bill here; it uses one spell scroll of that school.
+Element by gem: ruby fire, sapphire ice, amber lightning, emerald earth, citrine arcane, onyx death. To change it, add an attunement bill here; it uses one spell scroll of that school.
 
 While dormant, the sphere may be modified or upgraded. It recharges energy slowly on its own. This golem takes up to 3 seconds to activate.</description>
     <castEdgeShadows>true</castEdgeShadows>

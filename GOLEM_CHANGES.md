@@ -19,7 +19,6 @@ Without any of those mods, RoM loads only the "No other mod" rows.
 | `v1.6/Patches/GolemsExtended/` | Patches to RoM's own golem defs (work types, bill givers, crab behavior) |
 | `v1.6/Mods/RulesOfEngagement/` | Loaded only with Rules of Engagement (`asunib.RulesOfEngagement`) |
 | `v1.6/Mods/MedievalOverhaul/` | Loaded only with Medieval Overhaul (`DankPyon.Medieval.Overhaul`) |
-| `v1.6/Mods/RimFantasyHouseDoyle/` | Loaded only with RimFantasy: House Doyle (`Sierra.RF.HouseDoyle`) |
 | `Textures/Golems/{Ghost,MagicSphere,CrabHauler}/` | Textures for the three new golems |
 | `Languages/English/Keyed/TM_GolemsExtended.xml` | Strings for all of the above |
 
@@ -64,10 +63,9 @@ Vanilla methods are patched with Harmony in `Golems/Extended/GolemExtendedStartu
 |---|---|---|---|
 | **Rules of Engagement** (`asunib.RulesOfEngagement`) | RoM golems following their golemancer copy the golemancer's stance. Escort/Guard: guard the same pawn. Engage: attack the golemancer's target or the nearest enemy, else walk a few cells ahead. Breach: hit the same building. Other stances use RoM's normal behavior | C#: `ModCompat/RulesOfEngagement/GolemMasterStance.cs` (reads RoE by reflection, so there's no hard reference). XML: `v1.6/Mods/RulesOfEngagement/Patches/TM_Golems_RoE_MasterStance.xml` | Folder loads only with RoE. The patch also checks for RoE's `ASA_Guarding` def. Without RoE, the think-tree nodes are never inserted |
 | **Rules of Engagement** | A drafted golemancer in Engage / Brawl / Hunt / Breach keeps pace with its golems ("golems lead") | C#: `ModCompat/RulesOfEngagement/GolemPace.cs`. XML: `v1.6/Mods/RulesOfEngagement/Patches/TM_Golems_RoE_Pace.xml` (MoveSpeed stat part) | Same as above |
-| **Medieval Overhaul** (`DankPyon.Medieval.Overhaul`) | The magic sphere is carved from 20 gems, and the gem sets its element: ruby Fire, sapphire Ice, amber Lightning, emerald Earth, onyx Death | `v1.6/Mods/MedievalOverhaul/Patches/TM_Golems_MO_MagicSphere.xml` (adds `SphereGemExtension` to MO gems). The C# reads only that extension and names no MO defs | Folder loads only with MO. Without MO the sphere is not stuffed and starts as Arcane |
+| **Medieval Overhaul** (`DankPyon.Medieval.Overhaul`) | The magic sphere is carved from 20 gems, and the gem sets its element: ruby Fire, sapphire Ice, amber Lightning, emerald Earth, onyx Death, citrine Arcane | `v1.6/Mods/MedievalOverhaul/Patches/TM_Golems_MO_MagicSphere.xml` (adds `SphereGemExtension` to MO gems). The C# reads only that extension and names no MO defs | Folder loads only with MO. Without MO the sphere is not stuffed and starts as Arcane |
 | **Medieval Overhaul** | MO's wild golems (`DankPyon_Golem_*`) drop a golem energy core when killed | `v1.6/Mods/MedievalOverhaul/Patches/TM_Golems_MO_WildGolemEnergyCore.xml` (adds `GolemEnergyCoreDropExtension`) | Folder loads only with MO. The `Pawn.Kill` patch is applied only if some race has that extension |
 | **Medieval Overhaul** | Silk golem built at the hand tailoring bench. Mecha golem built at the anvil, needs Engineering, with magicyte and MO components instead of spacer and industrial components | `v1.6/Mods/MedievalOverhaul/Patches/TM_Golems_MO_GolemBenches.xml` | Folder loads only with MO |
-| **RimFantasy: House Doyle** (`Sierra.RF.HouseDoyle`) | An amethyst magic sphere is Arcane | `v1.6/Mods/RimFantasyHouseDoyle/Patches/TM_Golems_RF_MagicSphere.xml` | Folder loads only with House Doyle |
 | **Vanilla Melee Modes** (`Aliza.VanillaMeleeModes`), optional | Stone golem parry adds VMM parry/counter stat offsets from the golem's hediffs, and uses VMM's "Parry!" / "Counter!" texts and battle log entries | `ModCompat/VanillaMeleeModes/VmmParryCompat.cs` | `ModsConfig.IsActive`. Without VMM, parry uses its base chances and RoM's own texts |
 
 ## Not included

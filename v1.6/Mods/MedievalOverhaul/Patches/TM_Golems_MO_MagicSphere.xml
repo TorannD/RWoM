@@ -39,5 +39,9 @@
     <xpath>Defs/ThingDef[defName="DankPyon_Onyx"]</xpath>
     <value><li Class="TorannMagic.Golems.Extended.SphereGemExtension"><element>Death</element></li></value>
   </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="DankPyon_Citrine"]</xpath>
+    <value><li Class="TorannMagic.Golems.Extended.SphereGemExtension"><element>Arcane</element></li></value>
+  </Operation>
 
 </Patch>
